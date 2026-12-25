@@ -51,13 +51,21 @@ Add the class `mc` to the root element of your application.
 
 See [docs/components.md](docs/components.md) for the markup of each component. Complete pages are in [`examples`](examples): [dashboard](examples/dashboard.html), [list and record](examples/orders.html), [planning](examples/planning.html) and [sign in](examples/login.html).
 
-### Themes and density
+### Appearance
 
-Without an attribute, Mercy UI uses `light` or `dark` depending on the system setting. Both attributes can be set on any element.
+Without an attribute, Mercy UI uses `light` or `dark` depending on the system setting. The attributes can be set on any element, all of them on the same one.
 
 ```html
-<html data-mc-theme="warm" data-mc-density="comfortable">
+<html data-mc-theme="warm" data-mc-accent="blue" data-mc-scale="110">
 ```
+
+| Attribute | Values |
+|---|---|
+| `data-mc-theme` | `light`, `soft`, `warm`, `dim`, `dark` |
+| `data-mc-accent` | `blue`, `violet`, `graphite`, without the attribute petrol |
+| `data-mc-radius` | `none`, `round` |
+| `data-mc-density` | `comfortable` for larger rows and controls |
+| `data-mc-scale` | `110`, `120`, `130` percent |
 
 ### Customisation
 
@@ -79,6 +87,7 @@ Override the custom properties after loading `mercy.css`:
 | Function | Description |
 |---|---|
 | `setTheme(theme, root?)` | Sets the theme, `'system'` removes the attribute |
+| `setAppearance(options, root?)` | Sets `theme`, `accent`, `radius`, `density` and `scale` |
 | `selectableTable(table, onSelect?)` | Row selection with mouse and keyboard |
 | `combobox(element, onChange?)` | Searchable select |
 | `sortableTable(table, locale?)` | Sorting by column |
@@ -137,6 +146,7 @@ chart.update({ stacked: false });
 | Option | Description |
 |---|---|
 | `labels`, `series` | Categories and `{ name, values, color? }`, `color` from 1 to 8 |
+| `time` | `labels` are evenly spaced dates (`2027-01-14`) or times (`2027-01-14T09:20`), the axis shows full hours, days, months or years |
 | `title`, `label` | Visible title and accessible name |
 | `unit`, `locale`, `format` | Number formatting |
 | `limits` | `{ name, value, zone?: 'above' \| 'below' }` |
@@ -154,7 +164,7 @@ Share, heatmap and meter need CSS only, see [docs/components.md](docs/components
 
 ## Browser support
 
-Chrome and Edge 117, Firefox 125, Safari 17 and later.
+Chrome and Edge 117, Firefox 126, Safari 17 and later.
 
 ## Development
 

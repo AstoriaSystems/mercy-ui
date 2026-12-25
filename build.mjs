@@ -4,6 +4,8 @@ import { examples, groups } from './examples.mjs';
 const t = JSON.parse(readFileSync('tokens.json'));
 const name = (k) => ({ text: 'text-1' })[k] ?? k;
 const vars = (th) => Object.entries(th).filter(([k]) => k !== 'scheme').map(([k, v]) => `--mc-${name(k)}: ${v};`).join(' ') + ` color-scheme: ${th.scheme}; --mc-shadow: 0 12px 24px -8px rgb(4 16 22 / ${th.scheme === 'dark' ? '.6' : '.2'}), 0 2px 6px -2px rgb(4 16 22 / ${th.scheme === 'dark' ? '.45' : '.12'});`;
+const only = (o) => Object.entries(o).map(([k, v]) => `--mc-${k}: ${v};`).join(' ');
+const accents = Object.entries(t.accents);
 const fixed = [
   ...Object.entries(t.radius).map(([k, v]) => `--mc-radius-${k}: ${v};`),
   ...Object.entries(t.space).map(([k, v]) => `--mc-space-${k}: ${v};`),
@@ -17,6 +19,12 @@ const css = `/*! Mercy UI ${t.version} | by Astoria Systems | MIT */
 @media (prefers-color-scheme: dark) { :root:not([data-mc-theme]) { ${vars(t.themes.dark)} } }
 ${['soft', 'warm', 'dim', 'dark'].map((k) => `[data-mc-theme="${k}"] { ${vars(t.themes[k])} }`).join('\n')}
 :root, [data-mc-theme] { --mc-ring: 0 0 0 1px var(--mc-line); }
+${accents.map(([k, a]) => `[data-mc-accent="${k}"] { ${only(a.light)} }`).join('\n')}
+@media screen { ${accents.map(([k, a]) => `[data-mc-accent="${k}"]:is([data-mc-theme="dim"], [data-mc-theme="dark"]) { ${only(a.dark)} }`).join('\n  ')} }
+@media screen and (prefers-color-scheme: dark) { ${accents.map(([k, a]) => `:root[data-mc-accent="${k}"]:not([data-mc-theme]) { ${only(a.dark)} }`).join('\n  ')} }
+[data-mc-radius="none"] { --mc-radius-control: 0px; --mc-radius-card: 0px; }
+[data-mc-radius="round"] { --mc-radius-control: 8px; --mc-radius-card: 12px; }
+${[110, 120, 130].map((n) => `[data-mc-scale="${n}"] { --mc-zoom: ${n / 100}; zoom: ${n / 100}; }`).join('\n')}
 [data-mc-density="comfortable"] { --mc-row: 40px; --mc-control: 38px; --mc-text: .9375rem; }
 @media (pointer: coarse) { :root { --mc-row: 44px; --mc-control: 44px; --mc-text: .9375rem; } }
 @media print { :root, [data-mc-theme] { ${vars(t.themes.light)} } }

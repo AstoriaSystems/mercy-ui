@@ -6,6 +6,14 @@ export function setTheme(theme, root = document.documentElement) {
   else root.setAttribute('data-mc-theme', theme);
 }
 
+/** Appearance: theme, accent, radius, density and scale. 'system', 'default', 'compact' and 100 remove the attribute. Set all of them on the same element. */
+export function setAppearance(options, root = document.documentElement) {
+  for (const [name, value] of Object.entries(options)) {
+    if (['system', 'default', 'compact', '100'].includes(String(value))) root.removeAttribute(`data-mc-${name}`);
+    else root.setAttribute(`data-mc-${name}`, value);
+  }
+}
+
 /** Selectable table rows: arrow keys, Home and End move, Enter or click selects. */
 export function selectableTable(table, onSelect) {
   const rows = () => [...table.querySelectorAll('tbody tr[aria-selected]')].filter((r) => !r.hidden);
@@ -231,14 +239,16 @@ export function monthCalendar(table, { year, month, events = [], locale = 'en-GB
 
 // Places a fixed element next to a rectangle and keeps it inside the window.
 function place(el, rect, { side = 'bottom', align = 'start', gap = 4 } = {}) {
-  const { offsetWidth: w, offsetHeight: h } = el;
+  // Rectangles are in pixels of the window, left and top in pixels of the scaled element.
+  const zoom = el.currentCSSZoom ?? 1;
+  const [w, h] = [el.offsetWidth * zoom, el.offsetHeight * zoom];
   const rtl = getComputedStyle(el).direction === 'rtl';
   const x = (align === 'start') === !rtl ? rect.left : rect.right - w;
   const below = rect.bottom + gap;
   const above = rect.top - gap - h;
   const y = side === 'bottom' ? (below + h <= innerHeight || above < 0 ? below : above) : (above >= 0 ? above : below);
-  el.style.left = `${Math.max(8, Math.min(x, innerWidth - w - 8))}px`;
-  el.style.top = `${Math.max(8, Math.min(y, innerHeight - h - 8))}px`;
+  el.style.left = `${Math.max(8, Math.min(x, innerWidth - w - 8)) / zoom}px`;
+  el.style.top = `${Math.max(8, Math.min(y, innerHeight - h - 8)) / zoom}px`;
 }
 
 /** Popover: button with aria-controls and an element with the popover attribute. */
@@ -563,7 +573,7 @@ export function carousel(el, { of = '/' } = {}) {
   const label = el.querySelector('.mc-carousel__foot [aria-live]');
   const slides = [...track.children];
   const start = () => Math.abs(track.scrollLeft);
-  const width = () => slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+  const width = () => slides[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap);
   const go = (step) => track.scrollBy({ left: step * width() * (getComputedStyle(track).direction === 'rtl' ? -1 : 1), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   const update = () => {
     const end = start() + track.clientWidth >= track.scrollWidth - 2;
@@ -628,7 +638,7 @@ export function kanban(board, onMove, labels = {}) {
     e.preventDefault();
     clear();
     list.classList.add('mc-kanban__list--over');
-    const next = [...list.children].find((c) => c !== card && e.clientY < c.getBoundingClientRect().top + c.offsetHeight / 2) ?? null;
+    const next = [...list.children].find((c) => { const r = c.getBoundingClientRect(); return c !== card && e.clientY < r.top + r.height / 2; }) ?? null;
     if (card.parentElement !== list || card.nextElementSibling !== next) list.insertBefore(card, next);
   };
   board.addEventListener('dragenter', over);

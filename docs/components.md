@@ -227,6 +227,29 @@ calendar(panel.querySelector('.mc-calendar'), {
 });
 ```
 
+### Theme picker
+
+Preview of each theme in its own colours. `setAppearance` also sets accent, corners, density and size.
+
+```html
+<fieldset class="mc-themes">
+  <legend class="mc-visually-hidden">Theme</legend>
+  <label><input type="radio" name="theme" value="system" checked><span class="mc-themes__preview"><span data-mc-theme="light"></span><span data-mc-theme="dark"></span></span>Automatic</label>
+  <label><input type="radio" name="theme" value="light"><span class="mc-themes__preview"><span data-mc-theme="light"></span></span>Light</label>
+  <label><input type="radio" name="theme" value="soft"><span class="mc-themes__preview"><span data-mc-theme="soft"></span></span>Soft</label>
+  <label><input type="radio" name="theme" value="warm"><span class="mc-themes__preview"><span data-mc-theme="warm"></span></span>Warm</label>
+  <label><input type="radio" name="theme" value="dim"><span class="mc-themes__preview"><span data-mc-theme="dim"></span></span>Dim</label>
+  <label><input type="radio" name="theme" value="dark"><span class="mc-themes__preview"><span data-mc-theme="dark"></span></span>Dark</label>
+</fieldset>
+```
+
+```js
+import { setAppearance } from './mercy.js';
+document.querySelector('.mc-themes').addEventListener('change', (event) => {
+  setAppearance({ theme: event.target.value });
+});
+```
+
 ## Tables and data
 
 ### States
@@ -336,7 +359,7 @@ Value, change against a named period and trend.
 
 ```js
 import { sparkline } from './mercy-charts.js';
-sparkline(document.querySelector('.mc-tile__trend'), [31, 34, 30, 38, 41, 39, 46]);
+sparkline(document.querySelector('.mc-tile__trend'), [31, 33, 30, 34, 36, 32, 29, 33, 37, 35, 38, 34, 36, 40, 37, 33, 38, 41, 39, 42, 38, 40, 44, 41, 37, 42, 45, 43, 41, 46]);
 ```
 
 ### Comparison
@@ -368,7 +391,7 @@ Icon or person, title, description and an action.
 
 ### Line chart
 
-Several series, gaps for missing values, limits with a shaded zone.
+Several series, gaps for missing values, limits with a shaded zone. With `time` the axis shows full hours, days or months.
 
 ```html
 <figure id="temperature"></figure>
@@ -376,13 +399,21 @@ Several series, gaps for missing values, limits with a shaded zone.
 
 ```js
 import { lineChart } from './mercy-charts.js';
+
+// Sample data: one value every 10 minutes
+const labels = Array.from({ length: 144 }, (_, i) => new Date(Date.UTC(2027, 0, 14, 0, i * 10)).toISOString().slice(0, 16));
+const curve = (base, swing) => labels.map((_, i) => base - swing * Math.cos((i - 18) / 23) + 0.3 * Math.sin(i * 1.9) * Math.sin(i * 0.7));
+const office = curve(21.7, 2.4);
+const archive = curve(17.6, 0.5).map((v, i) => (i > 74 && i < 86 ? null : v));
+
 lineChart(document.querySelector('#temperature'), {
   title: 'Temperature',
   unit: '°C',
-  labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+  time: true,
+  labels,
   series: [
-    { name: 'Office', values: [19.5, 19.2, 21.0, 23.4, 24.1, 21.8] },
-    { name: 'Archive', values: [17.1, 17.0, 17.3, null, 18.2, 17.8] },
+    { name: 'Office', values: office },
+    { name: 'Archive', values: archive },
   ],
   limits: [{ name: 'Maximum', value: 26, zone: 'above' }],
 });
@@ -390,7 +421,7 @@ lineChart(document.querySelector('#temperature'), {
 
 ### Area chart
 
-One series over time, starting at zero.
+One series over time, starting at zero. Peaks stay visible with thousands of values.
 
 ```html
 <figure id="visitors"></figure>
@@ -398,11 +429,17 @@ One series over time, starting at zero.
 
 ```js
 import { lineChart } from './mercy-charts.js';
+
+// Sample data: one value per day
+const labels = Array.from({ length: 365 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10));
+const values = labels.map((_, i) => Math.round((420 + i * 0.7 + 60 * Math.sin(i / 40) + 45 * Math.sin(i * 1.9) * Math.sin(i * 0.7)) * ((i + 3) % 7 > 4 ? 0.45 : 1)));
+
 lineChart(document.querySelector('#visitors'), {
   title: 'Requests per day',
   area: true,
-  labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-  series: [{ name: 'Requests', values: [420, 510, 480, 630, 590, 210, 180] }],
+  time: true,
+  labels,
+  series: [{ name: 'Requests', values }],
 });
 ```
 
@@ -416,12 +453,18 @@ Grouped or stacked with the option `stacked`.
 
 ```js
 import { barChart } from './mercy-charts.js';
+
+// Sample data: one value per day
+const labels = Array.from({ length: 61 }, (_, i) => new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10));
+const orders = (base) => labels.map((_, i) => Math.round((base + i * 0.3 + 5 * Math.sin(i * 1.9)) * (i % 7 && i % 7 < 6 ? 1 : 0.4)));
+
 barChart(document.querySelector('#revenue'), {
-  title: 'Orders per month',
-  labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  title: 'Orders per day',
+  time: true,
+  labels,
   series: [
-    { name: 'Online', values: [82, 91, 88, 104, 126, 141] },
-    { name: 'Store', values: [64, 58, 71, 69, 74, 98] },
+    { name: 'Online', values: orders(34) },
+    { name: 'Store', values: orders(20) },
   ],
   stacked: true,
 });

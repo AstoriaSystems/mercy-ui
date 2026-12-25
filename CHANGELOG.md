@@ -9,6 +9,15 @@ This project follows [Semantic Versioning](https://semver.org).
 - `dateField`: date fields open the calendar of the design system instead of the one of the browser
 - Calendar: choose the month from a year view, optional "Today" and "Clear"
 - `popover`: option `anchor` to align the panel with another element
+- Appearance: accents blue, violet and graphite, square or round corners, scale up to 130 percent, `setAppearance`
+- Theme picker with previews
+- Charts: option `time` for dates and times as labels, Page Up and Page Down for larger steps
+
+### Changed
+
+- Firefox 126 or later, required for scaling
+- Line charts draw thousands of values without losing peaks, narrow columns no longer overlap
+- Data tables with more than 100 rows are built when opened
 
 ## 1.1.0 - 2026-12-25
 

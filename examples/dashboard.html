@@ -42,14 +42,21 @@
   <script type="module">
     import { barChart, lineChart, sparkline } from '../skill/mercy-ui/assets/mercy-charts.js';
 
+    // Sample data
+    const days = Array.from({ length: 61 }, (_, i) => new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10));
+    const perDay = (base) => days.map((_, i) => Math.round((base + i * 0.05 + 1.5 * Math.sin(i * 1.9)) * (i % 7 && i % 7 < 6 ? 1 : 0.3)));
+    const times = Array.from({ length: 144 }, (_, i) => new Date(Date.UTC(2026, 11, 31, 0, i * 10)).toISOString().slice(0, 16));
+    const curve = (base, swing) => times.map((_, i) => base - swing * Math.cos((i - 18) / 23) + 0.3 * Math.sin(i * 1.9) * Math.sin(i * 0.7));
+
     for (const el of document.querySelectorAll('[data-trend]')) sparkline(el, el.dataset.trend.split(',').map(Number));
     barChart(document.querySelector('#orders'), {
-      title: 'Orders per month',
+      title: 'Orders per day',
+      time: true,
       stacked: true,
-      labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      labels: days,
       series: [
-        { name: 'Online', values: [82, 91, 88, 104, 126, 141] },
-        { name: 'Store', values: [64, 58, 71, 69, 74, 98] },
+        { name: 'Online', values: perDay(4) },
+        { name: 'Store', values: perDay(3) },
       ],
     });
     barChart(document.querySelector('#stock'), {
@@ -61,10 +68,11 @@
     lineChart(document.querySelector('#temperature'), {
       title: 'Room temperature',
       unit: '°C',
-      labels: ['00:00', '02:00', '04:00', '06:00', '08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'],
+      time: true,
+      labels: times,
       series: [
-        { name: 'Office', values: [19.5, 19.3, 19.2, 19.6, 21.0, 22.3, 23.4, 24.3, 24.1, 23.0, 21.8, 20.4] },
-        { name: 'Archive', values: [17.1, 17.0, 17.0, 17.1, 17.3, 17.5, null, null, 18.2, 18.0, 17.8, 17.4] },
+        { name: 'Office', values: curve(21.7, 2.4) },
+        { name: 'Archive', values: curve(17.6, 0.5).map((v, i) => (i > 74 && i < 86 ? null : v)) },
       ],
       limits: [{ name: 'Maximum', value: 26, zone: 'above' }],
     });

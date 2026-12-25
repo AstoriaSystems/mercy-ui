@@ -9,7 +9,9 @@ const text = [];
 for (const bg of ['canvas', 'surface', 'raised', 'subtle', 'hover']) for (const fg of ['text', 'text-2', 'muted', 'accent-text']) text.push([fg, bg]);
 text.push(['text', 'accent-soft'], ['accent-text', 'accent-soft'], ['on-primary', 'primary'], ['on-primary', 'primary-hover'], ['on-primary', 'danger-fill'], ['on-primary', 'danger-fill-hover'], ['warn', 'warn-soft'], ['danger', 'danger-soft'], ['danger', 'surface'], ['danger', 'raised'], ['text', 'warn-soft'], ['text', 'danger-soft']);
 const parts = [...Array.from({ length: 8 }, (_, i) => [`chart-${i + 1}`, 'surface']), ['control-line', 'surface'], ['accent', 'surface'], ['accent', 'canvas'], ['ok', 'surface'], ['info', 'surface']];
-for (const [name, th] of Object.entries(t.themes)) {
+const themes = { ...t.themes };
+for (const [k, th] of Object.entries(t.themes)) for (const [a, v] of Object.entries(t.accents)) themes[`${k}, ${a}`] = { ...th, ...v[th.scheme] };
+for (const [name, th] of Object.entries(themes)) {
   test(`${name}: text reaches 4.5 : 1`, () => { for (const [f, g] of text) assert.ok(ratio(th[f], th[g]) >= 4.5, `${f} on ${g}: ${ratio(th[f], th[g]).toFixed(2)}`); });
   test(`${name}: controls and focus reach 3 : 1`, () => { for (const [f, g] of parts) assert.ok(ratio(th[f], th[g]) >= 3, `${f} on ${g}: ${ratio(th[f], th[g]).toFixed(2)}`); });
   test(`${name}: complete`, () => assert.deepEqual(Object.keys(th).sort(), Object.keys(t.themes.light).sort()));
@@ -41,4 +43,25 @@ test('axis ticks are round and cover the data', async () => {
     const t2 = ticks(a, b);
     assert.ok(t2[0] <= a && t2.at(-1) >= b && t2.length <= 7, `${a} to ${b}: ${t2}`);
   }
+});
+
+test('time axis starts at full units and uses the finest level that fits', async () => {
+  const { timeTicks } = await import('../mercy-charts.js');
+  const days = Array.from({ length: 365 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10));
+  const months = timeTicks(days, 'en-GB', (at) => at.length <= 12);
+  assert.equal(months.length, 12);
+  assert.deepEqual(months.slice(0, 3), [[0, '2026'], [31, 'Feb'], [59, 'Mar']]);
+  const times = Array.from({ length: 144 }, (_, i) => new Date(Date.UTC(2027, 0, 14, 0, i * 10)).toISOString().slice(0, 16));
+  assert.deepEqual(timeTicks(times, 'en-GB', (at) => at.length <= 4).map(([, l]) => l), ['00:00', '06:00', '12:00', '18:00']);
+  assert.deepEqual(timeTicks([], 'en-GB', () => true), []);
+});
+test('thinning keeps first, last, lowest and highest value', async () => {
+  const { thin } = await import('../mercy-charts.js');
+  const values = Array.from({ length: 20000 }, (_, i) => Math.sin(i / 300));
+  values[7777] = 9;
+  values[12345] = -9;
+  const out = thin(values.map((_, i) => i), values, (i) => i / 40);
+  assert.ok(out.length <= 2000);
+  for (const i of [0, 7777, 12345, 19999]) assert.ok(out.includes(i), String(i));
+  assert.deepEqual(out, [...new Set(out)].sort((a, b) => a - b));
 });

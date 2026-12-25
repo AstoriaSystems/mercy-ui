@@ -41,7 +41,7 @@ Put `assets/mercy.css` and, if you need behaviour, `assets/mercy.js` and `assets
 </html>
 ```
 
-Themes: `data-mc-theme="light | soft | warm | dim | dark"`; without the attribute the system decides. `data-mc-density="comfortable"` gives larger rows and controls.
+Themes: `data-mc-theme="light | soft | warm | dim | dark"`; without the attribute the system decides. `data-mc-density="comfortable"` gives larger rows and controls. On the same element: `data-mc-accent="blue | violet | graphite"`, `data-mc-radius="none | round"`, `data-mc-scale="110 | 120 | 130"`.
 
 ## Rules
 
