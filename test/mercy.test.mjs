@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const t = JSON.parse(readFileSync(new URL('../tokens.json', import.meta.url)));
+const css = readFileSync(new URL('../dist/mercy.css', import.meta.url), 'utf8');
+const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+const text = [];
+for (const bg of ['canvas', 'surface', 'raised', 'subtle', 'hover']) for (const fg of ['text', 'text-2', 'muted', 'accent-text']) text.push([fg, bg]);
+text.push(['text', 'accent-soft'], ['accent-text', 'accent-soft'], ['on-primary', 'primary'], ['on-primary', 'primary-hover'], ['on-primary', 'danger-fill'], ['on-primary', 'danger-fill-hover'], ['warn', 'warn-soft'], ['danger', 'danger-soft'], ['danger', 'surface'], ['danger', 'raised'], ['text', 'warn-soft'], ['text', 'danger-soft']);
+const parts = [['control-line', 'surface'], ['accent', 'surface'], ['accent', 'canvas'], ['ok', 'surface'], ['info', 'surface']];
+for (const [name, th] of Object.entries(t.themes)) {
+  test(`${name}: text reaches 4.5 : 1`, () => { for (const [f, g] of text) assert.ok(ratio(th[f], th[g]) >= 4.5, `${f} on ${g}: ${ratio(th[f], th[g]).toFixed(2)}`); });
+  test(`${name}: controls and focus reach 3 : 1`, () => { for (const [f, g] of parts) assert.ok(ratio(th[f], th[g]) >= 3, `${f} on ${g}: ${ratio(th[f], th[g]).toFixed(2)}`); });
+  test(`${name}: complete`, () => assert.deepEqual(Object.keys(th).sort(), Object.keys(t.themes.light).sort()));
+}
+test('components use tokens only, every variable exists', () => {
+  const body = css.slice(css.indexOf('/* ---------- base'));
+  assert.equal(body.match(/#[0-9a-f]{3,8}\b/gi), null);
+  for (const [, v] of body.matchAll(/var\((--mc-[a-z0-9-]+)\)/g)) assert.ok(css.includes(`${v}:`), v);
+});
+
+const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+test('examples and skill use existing classes only', () => {
+  for (const f of ['docs/components.md', 'examples/orders.html', 'skill/mercy-ui/SKILL.md', 'dist/examples.json'])
+    for (const [, block] of read(f).matchAll(/class=\\?"([^"\\]+)/g))
+      for (const c of block.split(/\s+/).filter((x) => x.startsWith('mc-'))) assert.ok(new RegExp(`\\.${c}(?![\\w-])`).test(css), `${f}: ${c}`);
+});
+test('skill metadata and instructions stay within size limits', () => {
+  const s = read('skill/mercy-ui/SKILL.md');
+  assert.match(s, /^---\nname: mercy-ui\n/);
+  assert.ok(s.match(/^description: (.+)$/m)[1].length <= 200);
+  assert.ok(read('dist/instructions.md').length < 8000);
+});

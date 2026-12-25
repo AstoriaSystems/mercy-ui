@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders - Mercy UI example</title>
+  <link rel="stylesheet" href="../skill/mercy-ui/assets/mercy.css">
+  <style>body { margin: 0; height: 100dvh; }</style>
+</head>
+<body class="mc">
+  <div class="mc-shell">
+    <header class="mc-shell__head"><span class="mc-brand">Orders</span><div class="mc-shell__end"><span class="mc-muted">Kim Winter</span></div></header>
+    <nav class="mc-nav" aria-label="Main">
+      <div>
+        <p class="mc-nav__title">Sales</p>
+        <a class="mc-nav__item" href="#" aria-current="page">Orders <span class="mc-nav__count">6</span></a>
+        <a class="mc-nav__item" href="#">Customers</a>
+        <a class="mc-nav__item" href="#">Invoices</a>
+      </div>
+      <div>
+        <p class="mc-nav__title">Warehouse</p>
+        <a class="mc-nav__item" href="#">Items</a>
+        <a class="mc-nav__item" href="#">Deliveries</a>
+      </div>
+    </nav>
+    <main class="mc-shell__main">
+      <div class="mc-pagehead"><h1 class="mc-pagehead__title">Orders</h1><p class="mc-pagehead__sub">6 orders</p><div class="mc-pagehead__actions"><button type="button" class="mc-button">Create order</button></div></div>
+      <div class="mc-workspace mc-workspace--open">
+        <section class="mc-card" aria-label="Order list">
+          <div class="mc-tablewrap">
+            <table class="mc-table">
+              <thead><tr><th scope="col">No.</th><th scope="col">Customer</th><th scope="col">State</th><th scope="col">Delivery</th><th scope="col" class="mc-num">Amount</th></tr></thead>
+              <tbody>
+                <tr aria-selected="true" tabindex="0"><td>1042</td><td class="mc-main">Summer Bakery</td><td><span class="mc-state mc-state--info">In progress</span></td><td>14 Jan</td><td class="mc-num">1,840.00</td></tr>
+                <tr aria-selected="false" tabindex="-1"><td>1041</td><td class="mc-main">Lakeview Hotel</td><td><span class="mc-state mc-state--warn">Waiting for stock</span></td><td>12 Jan</td><td class="mc-num">6,325.50</td></tr>
+                <tr aria-selected="false" tabindex="-1"><td>1040</td><td class="mc-main">Market Square Clinic</td><td><span class="mc-state mc-state--ok">Shipped</span></td><td>9 Jan</td><td class="mc-num">412.90</td></tr>
+                <tr aria-selected="false" tabindex="-1"><td>1039</td><td class="mc-main">Linden Nursery</td><td><span class="mc-state mc-state--danger">Address missing</span></td><td>9 Jan</td><td class="mc-num">978.00</td></tr>
+                <tr aria-selected="false" tabindex="-1"><td>1038</td><td class="mc-main">Studio North</td><td><span class="mc-state mc-state--ok">Shipped</span></td><td>8 Jan</td><td class="mc-num">2,210.40</td></tr>
+                <tr aria-selected="false" tabindex="-1"><td>1037</td><td class="mc-main">Anchor Bikes</td><td><span class="mc-state">Draft</span></td><td>7 Jan</td><td class="mc-num">1,156.75</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <aside class="mc-card mc-panel" aria-label="Selected order">
+          <div class="mc-card__head"><h2 class="mc-card__title" id="title">Order 1042</h2></div>
+          <div class="mc-panel__body">
+            <dl class="mc-facts">
+              <dt>Customer</dt><dd id="customer">Summer Bakery</dd>
+              <dt>Delivery</dt><dd id="delivery">14 Jan</dd>
+              <dt>Amount</dt><dd id="amount">1,840.00</dd>
+            </dl>
+          </div>
+          <div class="mc-panel__foot"><button type="button" class="mc-button mc-button--primary">Edit order</button></div>
+        </aside>
+      </div>
+    </main>
+    <footer class="mc-shell__status"><span>Sample data</span></footer>
+  </div>
+  <script type="module">
+    import { selectableTable } from '../skill/mercy-ui/assets/mercy.js';
+
+    const set = (id, text) => { document.getElementById(id).textContent = text; };
+    selectableTable(document.querySelector('.mc-table'), ({ cells }) => {
+      set('title', `Order ${cells[0].textContent}`);
+      set('customer', cells[1].textContent);
+      set('delivery', cells[3].textContent);
+      set('amount', cells[4].textContent);
+    });
+  </script>
+</body>
+</html>

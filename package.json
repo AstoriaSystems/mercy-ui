@@ -1,0 +1,44 @@
+{
+  "name": "@astoriasystems/mercy-ui",
+  "version": "1.0.0",
+  "description": "CSS design system for data-heavy business applications",
+  "keywords": [
+    "design-system",
+    "css",
+    "ui",
+    "components",
+    "dark-mode",
+    "accessibility",
+    "agent-skill"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "author": "Astoria Systems GmbH",
+  "homepage": "https://www.astoria.systems/en/mercy-ui",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AstoriaSystems/mercy-ui.git"
+  },
+  "bugs": "https://github.com/AstoriaSystems/mercy-ui/issues",
+  "files": [
+    "dist",
+    "docs/components.md"
+  ],
+  "exports": {
+    ".": "./dist/mercy.js",
+    "./mercy.css": "./dist/mercy.css",
+    "./tokens.json": "./dist/tokens.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "prepare": "node build.mjs",
+    "test": "node build.mjs && node --test test/*.test.mjs",
+    "package": "npm run build && sh package.sh"
+  }
+}
