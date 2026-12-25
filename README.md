@@ -175,7 +175,7 @@ Please report security issues as described in [SECURITY.md](SECURITY.md), not in
 
 ## History and team
 
-Astoria Systems has been working on this design system since 2021. It was published as open source in December 2026.
+Astoria Systems has been working on this design system since 2021. It has been open source since 25 December 2026.
 
 - CrunkFX, main developer
 - MGS, UX expert
