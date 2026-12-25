@@ -221,6 +221,14 @@ button.mc-nav__item { width: 100%; border: 0; background: none; font: inherit; f
 .mc-range { width: 100%; height: 1.5rem; margin: 0; accent-color: var(--mc-primary); }
 .mc-period { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .mc-period .mc-input { width: auto; }
+.mc-date { position: relative; display: block; }
+.mc-period .mc-date { display: inline-block; }
+.mc-date > .mc-input { padding-inline-end: calc(var(--mc-control) + .25rem); }
+.mc-date > .mc-input::-webkit-calendar-picker-indicator { display: none; }
+/* Firefox: its own icon cannot be hidden, the button covers it. */
+@supports (-moz-appearance: none) { .mc-date > .mc-input { padding-inline-end: .5rem; } }
+.mc-date__button { position: absolute; inset-block: 1px; inset-inline-end: 1px; display: grid; place-items: center; width: var(--mc-control); padding: 0; border: 0; border-radius: calc(var(--mc-radius-control) - 1px); background: var(--mc-surface); color: var(--mc-text-2); cursor: pointer; }
+.mc-date__button:disabled { background: var(--mc-subtle); color: var(--mc-muted); cursor: not-allowed; }
 .mc-file { position: relative; display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: 1.25rem .75rem; border: 1px dashed var(--mc-control-line); border-radius: var(--mc-radius-card); background: var(--mc-subtle); text-align: center; color: var(--mc-text-2); cursor: pointer; }
 .mc-file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .mc-file:has(:focus-visible) { outline: 2px solid var(--mc-accent); }
@@ -488,6 +496,14 @@ button.mc-nav__item { width: 100%; border: 0; background: none; font: inherit; f
 .mc-calendar { width: max-content; }
 .mc-calendar__head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-bottom: .25rem; font-weight: 600; }
 .mc-calendar__head .mc-button { width: var(--mc-control); padding: 0; }
+.mc-calendar__title { flex: 1; border-color: transparent; background: none; font-weight: 600; }
+.mc-calendar__title::after { content: ""; width: .375rem; height: .375rem; margin-block-start: -.2rem; margin-inline-start: .5rem; border: solid; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+.mc-calendar__title[aria-expanded="true"]::after { margin-block-start: .2rem; rotate: 225deg; }
+.mc-calendar__months { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem; width: 15.75rem; }
+.mc-calendar__months[hidden] { display: none; }
+.mc-calendar__months .mc-calendar__day { width: 100%; height: 2.75rem; }
+.mc-calendar__foot { display: flex; justify-content: space-between; gap: .5rem; margin-top: .5rem; padding-top: .5rem; border-top: 1px solid var(--mc-line); }
+.mc-calendar__foot .mc-button:only-child { margin-inline-start: auto; }
 .mc-calendar table { border-collapse: separate; border-spacing: 0 2px; }
 .mc-calendar th { width: 2.25rem; font-size: .75rem; font-weight: 500; color: var(--mc-muted); }
 .mc-calendar td { padding: 0; }
@@ -567,7 +583,7 @@ button.mc-nav__item { width: 100%; border: 0; background: none; font: inherit; f
 .mc-shell--compact > .mc-nav :is(.mc-nav__title, .mc-nav__count) { display: none; }
 .mc-shell--compact > .mc-nav .mc-nav__item { justify-content: center; gap: 0; font-size: 0; }
 @media (hover: hover) {
-  .mc-choice:hover, .mc-calendar__day:not(:disabled, [aria-pressed="true"]):hover, .mc-items > a:hover { background: var(--mc-hover); }
+  .mc-choice:hover, .mc-date__button:not(:disabled):hover, .mc-calendar__day:not(:disabled, [aria-pressed="true"]):hover, .mc-items > a:hover { background: var(--mc-hover); }
   .mc-choice:has(:checked):hover { background: var(--mc-accent-soft); }
 }
 @media (forced-colors: active) { .mc-popover, .mc-sheet, .mc-command, .mc-kanban__card, .mc-items { border: 1px solid; } .mc-gantt__bar, .mc-calendar__day[aria-pressed="true"] { forced-color-adjust: none; } }

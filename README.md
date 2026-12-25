@@ -88,6 +88,7 @@ Override the custom properties after loading `mercy.css`:
 | `tabs(list, onChange?)`, `toggles(element, onChange?, options?)` | Tabs and toggle buttons |
 | `popover(button, panel, options?)` | Popover, hover card with `hover: true` |
 | `command(dialog, onRun, options?)` | Command palette, opens with Ctrl K or Cmd K |
+| `dateField(input, options?)` | Calendar for `<input type="date">`, touch devices keep the system picker |
 | `calendar(element, options)` | Choose a day or a period |
 | `kanban(board, onMove?, labels?)` | Kanban board for mouse and keyboard |
 | `carousel(element, options?)`, `resizable(element, options?)` | Carousel and resizable areas |

@@ -2,6 +2,14 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## 1.2.0 - 2026-12-25
+
+### Added
+
+- `dateField`: date fields open the calendar of the design system instead of the one of the browser
+- Calendar: choose the month from a year view, optional "Today" and "Clear"
+- `popover`: option `anchor` to align the panel with another element
+
 ## 1.1.0 - 2026-12-25
 
 ### Added

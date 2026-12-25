@@ -88,7 +88,7 @@ For two to five views of the same data.
 
 ### Dates, units, copy field
 
-Native date fields, a unit next to the value and a value to copy.
+Date fields with calendar, a unit next to the value and a value to copy.
 
 ```html
 <div class="mc-period" role="group" aria-label="Date range">
@@ -107,7 +107,10 @@ Native date fields, a unit next to the value and a value to copy.
 ```
 
 ```js
-import { copyField } from './mercy.js';
+import { copyField, dateField } from './mercy.js';
+for (const input of document.querySelectorAll('.mc-period input')) {
+  dateField(input, { labels: { open: 'Choose date', clear: 'Clear' } });
+}
 copyField(document.querySelector('#order-number'));
 ```
 

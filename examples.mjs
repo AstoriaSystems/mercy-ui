@@ -104,8 +104,8 @@ ${o.map(([a, b], i) => `      <div class="mc-combobox__option" role="option" id=
   <label><input type="radio" name="period">Month</label>
 </div>` },
   { id: 'period', group: 'forms', name: 'Dates, units, copy field',
-    text: 'Native date fields, a unit next to the value and a value to copy.',
-    js: "import { copyField } from './mercy.js';\ncopyField(document.querySelector('#order-number'));",
+    text: 'Date fields with calendar, a unit next to the value and a value to copy.',
+    js: "import { copyField, dateField } from './mercy.js';\nfor (const input of document.querySelectorAll('.mc-period input')) {\n  dateField(input, { labels: { open: 'Choose date', clear: 'Clear' } });\n}\ncopyField(document.querySelector('#order-number'));",
     html: () => `<div class="mc-period" role="group" aria-label="Date range">
   <input class="mc-input" type="date" value="2027-01-04" aria-label="From">
   <span class="mc-muted">to</span>
