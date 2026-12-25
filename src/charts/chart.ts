@@ -1,5 +1,5 @@
 // Copyright (c) 2021-2026 Astoria Systems GmbH.
-// Authors: CrunkFX, MGS, Line
+// Authors: CrunkFX, MGS
 // Licensed under the MIT License.
 
 import { clamp, createElement, matchKey } from '../utilities/dom.js';

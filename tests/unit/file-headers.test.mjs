@@ -1,5 +1,5 @@
 // Copyright (c) 2021-2026 Astoria Systems GmbH.
-// Authors: CrunkFX, MGS, Line
+// Author: CrunkFX
 // Licensed under the MIT License.
 
 import assert from 'node:assert/strict';
@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 const HEADER =
-  /^(#!.*\n)?(\/\*\n)?(\/\/|#| \*) Copyright \(c\) 2021-\d{4} Astoria Systems GmbH\.\n\3 Authors: .+\n\3 Licensed under the MIT License\.\n/;
+  /^(#!.*\n)?(\/\*\n)?(\/\/|#| \*) Copyright \(c\) 2021-\d{4} Astoria Systems GmbH\.\n\3 Authors?: .+\n\3 Licensed under the MIT License\.\n/;
 const SOURCE_FILE = /\.(ts|js|mjs|css|sh)$/;
 /** Shown to readers as code samples. */
 const EXAMPLES = join('src', 'examples');
