@@ -1,5 +1,5 @@
 // Copyright (c) 2021-2026 Astoria Systems GmbH.
-// Authors: CrunkFX, MGS, Line
+// Author: CrunkFX
 // Licensed under the MIT License.
 
 // Builds dist/ and the generated files in docs/ and skill/.

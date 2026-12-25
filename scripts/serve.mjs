@@ -1,5 +1,5 @@
 // Copyright (c) 2021-2026 Astoria Systems GmbH.
-// Authors: CrunkFX, MGS, Line
+// Author: CrunkFX
 // Licensed under the MIT License.
 
 // Serves the repository for the browser tests and the pages in examples/.

@@ -1,5 +1,5 @@
 // Copyright (c) 2021-2026 Astoria Systems GmbH.
-// Authors: CrunkFX, MGS, Line
+// Authors: CrunkFX, Line
 // Licensed under the MIT License.
 
 import assert from 'node:assert/strict';

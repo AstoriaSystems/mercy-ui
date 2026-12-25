@@ -62,7 +62,7 @@ Keep pull requests small and limited to one topic.
 
   ```js
   // Copyright (c) 2021-2026 Astoria Systems GmbH.
-  // Authors: CrunkFX, MGS, Line
+  // Authors: <name>, <name>
   // Licensed under the MIT License.
   ```
 
