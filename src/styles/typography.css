@@ -1,0 +1,90 @@
+/*
+ * Copyright (c) 2021-2026 Astoria Systems GmbH.
+ * Authors: CrunkFX, MGS, Line
+ * Licensed under the MIT License.
+ */
+
+/* Text and code */
+
+.mc-prose {
+  max-width: 42rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--mc-text-2);
+}
+.mc-prose > * + * {
+  margin-top: 0.75rem;
+}
+.mc-prose :is(h1, h2, h3, strong) {
+  color: var(--mc-text-1);
+  font-weight: 600;
+}
+.mc-prose h1 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+.mc-prose h2 {
+  margin-top: 1.5rem;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+.mc-prose h3 {
+  margin-top: 1.25rem;
+  font-size: 1rem;
+}
+.mc-prose > :is(h1, h2, h3):first-child {
+  margin-top: 0;
+}
+.mc-prose ul {
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+.mc-prose ol {
+  padding-inline-start: 1.25rem;
+  list-style: decimal;
+}
+.mc-prose blockquote {
+  margin-inline: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--mc-radius-control);
+  background: var(--mc-subtle);
+}
+.mc-prose a {
+  color: var(--mc-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mc-prose code {
+  padding: 0.0625rem 0.25rem;
+  border-radius: 3px;
+  background: var(--mc-hover);
+  font-family: var(--mc-font-mono);
+  font-size: 0.9em;
+}
+.mc-codeblock {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--mc-radius-card);
+  background: var(--mc-subtle);
+  box-shadow: var(--mc-ring);
+}
+.mc-codeblock__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.25rem;
+  padding: 0 0.25rem 0 0.75rem;
+  border-bottom: 1px solid var(--mc-line);
+  color: var(--mc-muted);
+}
+.mc-codeblock pre {
+  direction: ltr;
+  margin: 0;
+  text-align: left;
+  overflow: auto;
+  padding: 0.75rem;
+  font-family: var(--mc-font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  tab-size: 2;
+}

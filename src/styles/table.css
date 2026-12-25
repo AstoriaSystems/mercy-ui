@@ -1,0 +1,91 @@
+/*
+ * Copyright (c) 2021-2026 Astoria Systems GmbH.
+ * Authors: CrunkFX, MGS, Line
+ * Licensed under the MIT License.
+ */
+
+/* Table */
+
+.mc-tablewrap {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.mc-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+}
+.mc-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: var(--mc-row);
+  padding: 0 0.5rem;
+  border-bottom: 1px solid var(--mc-line-strong);
+  background: var(--mc-surface);
+  color: var(--mc-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+}
+.mc-table td {
+  height: var(--mc-row);
+  padding: 0 0.5rem;
+  border-bottom: 1px solid var(--mc-line);
+  color: var(--mc-text-2);
+  white-space: nowrap;
+}
+.mc-table .mc-num {
+  text-align: end;
+}
+.mc-table .mc-main {
+  color: var(--mc-text-1);
+  font-weight: 500;
+}
+.mc-table tr[aria-selected] {
+  cursor: pointer;
+}
+.mc-table tr[aria-selected="true"] td {
+  background: var(--mc-accent-soft);
+  color: var(--mc-text-1);
+}
+.mc-table tr[aria-selected]:focus-visible {
+  outline-offset: -2px;
+}
+.mc-table__group td {
+  background: var(--mc-subtle);
+  font-weight: 600;
+  color: var(--mc-text-1);
+}
+.mc-table__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mc-table__toggle .mc-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: transform 0.15s;
+}
+.mc-table__toggle[aria-expanded="true"] .mc-icon {
+  transform: rotate(90deg);
+}
+.mc-table__total td {
+  border-top: 1px solid var(--mc-line-strong);
+  border-bottom: 0;
+  font-weight: 600;
+  color: var(--mc-text-1);
+}
+.mc-empty {
+  padding: 1.5rem 0.75rem;
+  text-align: center;
+  color: var(--mc-muted);
+}

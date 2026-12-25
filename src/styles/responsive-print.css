@@ -1,0 +1,70 @@
+/*
+ * Copyright (c) 2021-2026 Astoria Systems GmbH.
+ * Authors: CrunkFX, MGS, Line
+ * Licensed under the MIT License.
+ */
+
+/* Small containers, motion, print */
+
+.mc-shell {
+  container: mc-shell / size;
+}
+@container mc-shell (max-width: 60rem) {
+  .mc-workspace--open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mc-workspace--open > .mc-card:first-child {
+    display: none;
+  }
+}
+@media (max-width: 48rem) {
+  .mc-shell {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+  .mc-shell > .mc-nav {
+    display: none;
+  }
+  .mc-shell--navopen {
+    grid-template-columns: var(--mc-size-nav) minmax(0, 1fr);
+  }
+  .mc-shell--navopen > .mc-nav {
+    display: flex;
+  }
+  .mc-shell__main {
+    padding-inline: 0.75rem;
+  }
+  .mc-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc,
+  .mc * {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .mc-card,
+  .mc-tile,
+  .mc-appcard {
+    border: 1px solid;
+  }
+  .mc-state::before {
+    forced-color-adjust: none;
+  }
+}
+@media print {
+  .mc-shell {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .mc-shell__head,
+  .mc-nav,
+  .mc-shell__status,
+  .mc-toolbar,
+  .mc-toasts,
+  .mc-pagehead__actions {
+    display: none;
+  }
+}

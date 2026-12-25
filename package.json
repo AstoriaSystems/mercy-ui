@@ -1,0 +1,73 @@
+{
+  "name": "@astoriasystems/mercy-ui",
+  "version": "1.2.0",
+  "description": "CSS design system for data-heavy business applications",
+  "keywords": [
+    "design-system",
+    "css",
+    "ui",
+    "components",
+    "charts",
+    "dark-mode",
+    "accessibility",
+    "agent-skill"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "author": "Astoria Systems GmbH",
+  "contributors": [
+    "CrunkFX",
+    "MGS",
+    "Line"
+  ],
+  "homepage": "https://www.astoria.systems/en/mercy-ui",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AstoriaSystems/mercy-ui.git"
+  },
+  "bugs": "https://github.com/AstoriaSystems/mercy-ui/issues",
+  "files": [
+    "dist",
+    "docs/components.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/mercy.js"
+    },
+    "./charts": {
+      "types": "./dist/types/charts/index.d.ts",
+      "default": "./dist/mercy-charts.js"
+    },
+    "./mercy.css": "./dist/mercy.css",
+    "./tokens.json": "./dist/tokens.json"
+  },
+  "types": "./dist/types/index.d.ts",
+  "sideEffects": [
+    "*.css"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && tsc --project tsconfig.build.json",
+    "format": "prettier --write .",
+    "lint": "prettier --check . && eslint .",
+    "package": "npm run build && sh scripts/package.sh",
+    "prepare": "npm run build",
+    "test": "npm run typecheck && npm run build && npm run test:unit",
+    "test:browser": "playwright test",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "<6.1",
+    "typescript-eslint": "^8.77.0"
+  }
+}

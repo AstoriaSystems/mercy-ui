@@ -1,0 +1,39 @@
+/*
+ * Copyright (c) 2021-2026 Astoria Systems GmbH.
+ * Authors: CrunkFX, MGS, Line
+ * Licensed under the MIT License.
+ */
+
+/* Pointer */
+
+@media (hover: hover) {
+  .mc-button:not(:disabled):hover {
+    background: var(--mc-hover);
+  }
+  .mc-button--primary:not(:disabled):hover {
+    background: var(--mc-primary-hover);
+  }
+  .mc-button--danger:not(:disabled):hover {
+    background: var(--mc-danger-fill-hover);
+  }
+  .mc-button--quiet:not(:disabled):hover {
+    background: var(--mc-accent-soft);
+  }
+  .mc-button--quiet-danger:not(:disabled):hover {
+    background: var(--mc-danger-soft);
+  }
+  .mc-nav__item:not([aria-current]):hover,
+  .mc-combobox__option:not([aria-selected="true"]):hover {
+    background: var(--mc-hover);
+  }
+  .mc-table tr[aria-selected="false"]:hover td {
+    background: var(--mc-hover);
+  }
+  .mc-link:hover {
+    text-decoration-color: currentColor;
+  }
+  a.mc-tile:hover,
+  a.mc-appcard:hover {
+    box-shadow: 0 0 0 1px var(--mc-accent);
+  }
+}

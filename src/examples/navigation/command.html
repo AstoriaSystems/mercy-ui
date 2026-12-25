@@ -1,0 +1,17 @@
+<button type="button" class="mc-button" id="open-command">Search <span class="mc-key">Ctrl K</span></button>
+<dialog class="mc-command" aria-label="Search">
+  <input class="mc-command__input" role="combobox" aria-expanded="true" aria-controls="command-list" aria-autocomplete="list" autocomplete="off" aria-label="Search" placeholder="Find a page or an action">
+  <div class="mc-command__list" id="command-list" role="listbox" aria-label="Results">
+    <div role="group" aria-label="Pages">
+      <p class="mc-command__title" aria-hidden="true">Pages</p>
+      <div class="mc-command__item" role="option" aria-selected="false">Orders</div>
+      <div class="mc-command__item" role="option" aria-selected="false">Invoices</div>
+    </div>
+    <div role="group" aria-label="Actions">
+      <p class="mc-command__title" aria-hidden="true">Actions</p>
+      <div class="mc-command__item" role="option" aria-selected="false">Create order</div>
+      <div class="mc-command__item" role="option" aria-selected="false">Change theme</div>
+    </div>
+    <p class="mc-command__empty" hidden>No results</p>
+  </div>
+</dialog>

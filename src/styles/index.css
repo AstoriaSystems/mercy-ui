@@ -1,0 +1,39 @@
+/*
+ * Copyright (c) 2021-2026 Astoria Systems GmbH.
+ * Authors: CrunkFX, MGS, Line
+ * Licensed under the MIT License.
+ */
+
+/* The order matters: later files override earlier ones. */
+@import "./base.css";
+@import "./button.css";
+@import "./form.css";
+@import "./combobox.css";
+@import "./state.css";
+@import "./card.css";
+@import "./table.css";
+@import "./workspace.css";
+@import "./shell.css";
+@import "./tile.css";
+@import "./facts-tabs.css";
+@import "./notice.css";
+@import "./dialog.css";
+@import "./trend.css";
+@import "./hover.css";
+@import "./responsive-print.css";
+@import "./form-extras.css";
+@import "./navigation.css";
+@import "./content.css";
+@import "./table-extras.css";
+@import "./progress.css";
+@import "./schedule.css";
+@import "./chart.css";
+@import "./input-extras.css";
+@import "./popover.css";
+@import "./sheet-command.css";
+@import "./kanban-gantt-calendar.css";
+@import "./layout.css";
+@import "./typography.css";
+@import "./chat.css";
+@import "./theme-picker.css";
+@import "./compact-navigation.css";

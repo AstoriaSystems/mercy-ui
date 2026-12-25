@@ -1,0 +1,123 @@
+/*
+ * Copyright (c) 2021-2026 Astoria Systems GmbH.
+ * Authors: CrunkFX, MGS, Line
+ * Licensed under the MIT License.
+ */
+
+/* Sheet, drawer, command */
+
+.mc-sheet {
+  position: fixed;
+  inset-block: 0;
+  inset-inline: auto 0;
+  display: none;
+  flex-direction: column;
+  width: min(26rem, calc(100vw / var(--mc-zoom, 1)));
+  height: calc(100dvh / var(--mc-zoom, 1));
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--mc-surface);
+  color: var(--mc-text-1);
+  box-shadow: var(--mc-ring), var(--mc-shadow);
+}
+.mc-sheet[open] {
+  display: flex;
+}
+.mc-sheet--start {
+  inset-inline: 0 auto;
+}
+.mc-sheet--bottom {
+  inset-block: auto 0;
+  inset-inline: 0;
+  width: min(40rem, calc(100vw / var(--mc-zoom, 1)));
+  height: auto;
+  max-width: none;
+  max-height: calc(85dvh / var(--mc-zoom, 1));
+  margin-inline: auto;
+  border-radius: var(--mc-radius-card) var(--mc-radius-card) 0 0;
+}
+.mc-sheet::backdrop,
+.mc-command::backdrop {
+  background: rgb(4 16 22 / 0.45);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mc-sheet[open] {
+    animation: mc-sheet 0.2s ease-out;
+  }
+  .mc-sheet--start[open] {
+    --mc-from: -2rem 0;
+  }
+  .mc-sheet--bottom[open] {
+    --mc-from: 0 2rem;
+  }
+}
+@keyframes mc-sheet {
+  from {
+    opacity: 0;
+    translate: var(--mc-from, 2rem 0);
+  }
+}
+.mc-command {
+  width: min(36rem, calc(calc(100vw / var(--mc-zoom, 1)) - 2rem));
+  max-height: min(28rem, calc(calc(100dvh / var(--mc-zoom, 1)) - 4rem));
+  margin: calc(12dvh / var(--mc-zoom, 1)) auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--mc-radius-card);
+  background: var(--mc-raised);
+  color: var(--mc-text-1);
+  box-shadow: var(--mc-ring), var(--mc-shadow);
+}
+.mc-command__input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--mc-line);
+  background: none;
+  font-size: 0.9375rem;
+}
+.mc-command__input::placeholder {
+  color: var(--mc-muted);
+  opacity: 1;
+}
+.mc-command__input:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--mc-accent);
+}
+.mc-command__list {
+  max-height: 20rem;
+  overflow: auto;
+  padding: 0.375rem;
+}
+.mc-command__title {
+  padding: 0.375rem 0.5rem 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--mc-muted);
+}
+.mc-command__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--mc-control);
+  padding: 0 0.5rem;
+  border-radius: var(--mc-radius-control);
+  cursor: pointer;
+}
+.mc-command__item[aria-selected="true"] {
+  background: var(--mc-accent-soft);
+  color: var(--mc-accent-text);
+}
+.mc-command [hidden] {
+  display: none;
+}
+.mc-command__empty {
+  padding: 1rem 0.5rem;
+  color: var(--mc-muted);
+  text-align: center;
+}

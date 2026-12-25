@@ -1,0 +1,63 @@
+/*
+ * Copyright (c) 2021-2026 Astoria Systems GmbH.
+ * Authors: CrunkFX, MGS, Line
+ * Licensed under the MIT License.
+ */
+
+/* Card, page head */
+
+.mc-card {
+  min-width: 0;
+  border-radius: var(--mc-radius-card);
+  background: var(--mc-surface);
+  box-shadow: var(--mc-ring);
+}
+.mc-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.75rem;
+  border-bottom: 1px solid var(--mc-line);
+}
+.mc-card__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.mc-card__body {
+  padding: 0.75rem;
+}
+.mc-pagehead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-height: 2.25rem;
+  margin-bottom: 0.5rem;
+}
+.mc-pagehead__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.mc-pagehead__sub {
+  color: var(--mc-muted);
+}
+.mc-pagehead__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+.mc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--mc-line);
+}
+.mc-toolbar .mc-input {
+  width: auto;
+  flex: 1 1 9rem;
+}

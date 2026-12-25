@@ -1,0 +1,81 @@
+/*
+ * Copyright (c) 2021-2026 Astoria Systems GmbH.
+ * Authors: CrunkFX, MGS, Line
+ * Licensed under the MIT License.
+ */
+
+/* Base */
+
+.mc {
+  font-family: var(--mc-font-sans);
+  font-size: var(--mc-text);
+  line-height: 1.5;
+  color: var(--mc-text-1);
+  background: var(--mc-canvas);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.mc,
+.mc *,
+.mc *::before,
+.mc *::after {
+  box-sizing: border-box;
+}
+.mc :where(h1, h2, h3, h4, p, dl, dd, ul, ol, table, figure) {
+  margin: 0;
+  padding: 0;
+}
+.mc :where(ul, ol) {
+  list-style: none;
+}
+.mc :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+.mc :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.mc :where(svg) {
+  display: block;
+  flex: none;
+}
+.mc :focus-visible {
+  outline: 2px solid var(--mc-accent);
+  outline-offset: 1px;
+}
+.mc ::selection {
+  background: var(--mc-accent-soft);
+  color: var(--mc-text-1);
+}
+.mc-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mc-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mc-muted {
+  color: var(--mc-muted);
+}
+.mc-link {
+  color: var(--mc-accent-text);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+.mc-code {
+  font-family: var(--mc-font-mono);
+  font-size: 0.9em;
+}

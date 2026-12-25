@@ -1,0 +1,39 @@
+/*
+ * Copyright (c) 2021-2026 Astoria Systems GmbH.
+ * Authors: CrunkFX, MGS, Line
+ * Licensed under the MIT License.
+ */
+
+/* Facts, tabs */
+
+.mc-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+}
+.mc-facts dt {
+  color: var(--mc-muted);
+}
+.mc-facts dd {
+  color: var(--mc-text-1);
+  overflow-wrap: anywhere;
+}
+.mc-tabs {
+  display: flex;
+  gap: 1rem;
+  border-bottom: 1px solid var(--mc-line);
+}
+.mc-tab {
+  padding: 0.375rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--mc-muted);
+  font-weight: 500;
+  cursor: pointer;
+}
+.mc-tab[aria-selected="true"] {
+  border-color: var(--mc-accent);
+  color: var(--mc-text-1);
+}

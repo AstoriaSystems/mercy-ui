@@ -1,0 +1,49 @@
+/*
+ * Copyright (c) 2021-2026 Astoria Systems GmbH.
+ * Authors: CrunkFX, MGS, Line
+ * Licensed under the MIT License.
+ */
+
+/* State */
+
+.mc-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--mc-text-2);
+}
+.mc-state::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--mc-line-strong);
+}
+.mc-state--ok::before {
+  background: var(--mc-ok);
+}
+.mc-state--info::before {
+  background: var(--mc-info);
+}
+.mc-state--warn,
+.mc-state--danger {
+  padding: 0 0.4rem;
+  border: 1px solid;
+  border-radius: var(--mc-radius-control);
+}
+.mc-state--warn {
+  color: var(--mc-warn);
+  background: var(--mc-warn-soft);
+  border-color: var(--mc-warn-line);
+}
+.mc-state--danger {
+  color: var(--mc-danger);
+  background: var(--mc-danger-soft);
+  border-color: var(--mc-danger-line);
+}
+.mc-state--warn::before,
+.mc-state--danger::before {
+  background: currentColor;
+}

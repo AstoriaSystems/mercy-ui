@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Planning - Mercy UI example</title>
+    <link rel="stylesheet" href="../skill/mercy-ui/assets/mercy.css" />
+    <style>
+      body {
+        margin: 0;
+        height: 100dvh;
+      }
+    </style>
+  </head>
+  <body class="mc">
+    <div class="mc-shell">
+      <header class="mc-shell__head">
+        <span class="mc-brand">Orders</span>
+        <div class="mc-shell__end">
+          <span class="mc-person"
+            ><span class="mc-avatar" aria-hidden="true">KW</span> Kim Winter</span
+          >
+        </div>
+      </header>
+      <nav class="mc-nav" aria-label="Main">
+        <div>
+          <p class="mc-nav__title">Sales</p>
+          <a class="mc-nav__item" href="dashboard.html">Dashboard</a>
+          <a class="mc-nav__item" href="orders.html">Orders</a>
+          <a class="mc-nav__item" href="planning.html" aria-current="page">Planning</a>
+        </div>
+      </nav>
+      <main class="mc-shell__main">
+        <div class="mc-pagehead">
+          <h1 class="mc-pagehead__title">Planning</h1>
+          <p class="mc-pagehead__sub">January 2027</p>
+        </div>
+        <section class="mc-card" aria-label="Team schedule">
+          <div class="mc-tablewrap">
+            <table class="mc-schedule">
+              <thead>
+                <tr>
+                  <th scope="col">Team</th>
+                  <th scope="col">Mon 11</th>
+                  <th scope="col">Tue 12</th>
+                  <th scope="col">Wed 13</th>
+                  <th scope="col">Thu 14</th>
+                  <th scope="col">Fri 15</th>
+                  <th scope="col" class="mc-off">Sat 16</th>
+                  <th scope="col" class="mc-off">Sun 17</th>
+                  <th scope="col">Mon 18</th>
+                  <th scope="col">Tue 19</th>
+                  <th scope="col">Wed 20</th>
+                  <th scope="col">Thu 21</th>
+                  <th scope="col">Fri 22</th>
+                  <th scope="col" class="mc-off">Sat 23</th>
+                  <th scope="col" class="mc-off">Sun 24</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Kim Winter</th>
+                  <td><span class="mc-event" title="Holiday">H</span></td>
+                  <td><span class="mc-event" title="Holiday">H</span></td>
+                  <td><span class="mc-event" title="Holiday">H</span></td>
+                  <td></td>
+                  <td></td>
+                  <td class="mc-off"></td>
+                  <td class="mc-off"></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td class="mc-off"></td>
+                  <td class="mc-off"></td>
+                </tr>
+                <tr>
+                  <th scope="row">Robin Hansen</th>
+                  <td></td>
+                  <td></td>
+                  <td><span class="mc-event mc-event--2" title="Training">T</span></td>
+                  <td><span class="mc-event mc-event--2" title="Training">T</span></td>
+                  <td></td>
+                  <td class="mc-off"></td>
+                  <td class="mc-off"></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td class="mc-off"></td>
+                  <td class="mc-off"></td>
+                </tr>
+                <tr>
+                  <th scope="row">Alex Brandt</th>
+                  <td></td>
+                  <td><span class="mc-event mc-event--3" title="Remote">R</span></td>
+                  <td></td>
+                  <td></td>
+                  <td><span class="mc-event mc-event--3" title="Remote">R</span></td>
+                  <td class="mc-off"></td>
+                  <td class="mc-off"></td>
+                  <td></td>
+                  <td><span class="mc-event mc-event--3" title="Remote">R</span></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td class="mc-off"></td>
+                  <td class="mc-off"></td>
+                </tr>
+                <tr>
+                  <th scope="row">Toni Berger</th>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td class="mc-off"></td>
+                  <td class="mc-off"></td>
+                  <td><span class="mc-event" title="Holiday">H</span></td>
+                  <td><span class="mc-event" title="Holiday">H</span></td>
+                  <td><span class="mc-event" title="Holiday">H</span></td>
+                  <td><span class="mc-event" title="Holiday">H</span></td>
+                  <td><span class="mc-event" title="Holiday">H</span></td>
+                  <td class="mc-off"></td>
+                  <td class="mc-off"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mc-card__body">
+            <ul class="mc-legend">
+              <li class="mc-s1">H: Holiday</li>
+              <li class="mc-s2">T: Training</li>
+              <li class="mc-s3">R: Remote</li>
+            </ul>
+          </div>
+        </section>
+        <section class="mc-card" aria-label="Month" style="margin-top: 0.75rem">
+          <table class="mc-month"></table>
+        </section>
+      </main>
+      <footer class="mc-shell__status"><span>Sample data</span></footer>
+    </div>
+    <script type="module">
+      import { monthCalendar } from '../skill/mercy-ui/assets/mercy.js';
+
+      monthCalendar(document.querySelector('.mc-month'), {
+        year: 2027,
+        month: 1,
+        today: new Date(2027, 0, 14),
+        events: [
+          { date: '2027-01-12', title: 'Delivery Lakeview Hotel' },
+          { date: '2027-01-14', title: 'Stocktaking', color: 2 },
+          { date: '2027-01-14', title: 'Delivery Summer Bakery' },
+          { date: '2027-01-26', title: 'Team meeting', color: 3 },
+        ],
+      });
+    </script>
+  </body>
+</html>

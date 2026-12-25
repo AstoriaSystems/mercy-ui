@@ -1,0 +1,108 @@
+/*
+ * Copyright (c) 2021-2026 Astoria Systems GmbH.
+ * Authors: CrunkFX, MGS, Line
+ * Licensed under the MIT License.
+ */
+
+/* Shell */
+
+.mc-shell {
+  display: grid;
+  grid-template:
+    "head head" var(--mc-size-header) "nav main" minmax(0, 1fr) "status status" var(
+      --mc-size-status
+    )
+    / var(--mc-size-nav) minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.mc-shell--navless {
+  grid-template-columns: 0 minmax(0, 1fr);
+}
+.mc-shell--navless > .mc-nav {
+  display: none;
+}
+.mc-shell__head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid var(--mc-line);
+  background: var(--mc-surface);
+}
+.mc-shell__end {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+.mc-shell__main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.625rem 1rem 0.75rem;
+}
+.mc-shell__status {
+  grid-area: status;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 0.75rem;
+  border-top: 1px solid var(--mc-line);
+  background: var(--mc-surface);
+  font-size: 0.75rem;
+  color: var(--mc-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.mc-brand {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.mc-nav {
+  grid-area: nav;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.625rem 0.5rem;
+  border-inline-end: 1px solid var(--mc-line);
+  background: var(--mc-subtle);
+}
+.mc-nav__title {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--mc-muted);
+}
+.mc-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--mc-radius-control);
+  font-weight: 500;
+  color: var(--mc-text-2);
+}
+button.mc-nav__item {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+.mc-nav__item[aria-current="page"] {
+  background: var(--mc-accent-soft);
+  color: var(--mc-accent-text);
+}
+.mc-nav__count {
+  margin-inline-start: auto;
+}

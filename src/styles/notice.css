@@ -1,0 +1,69 @@
+/*
+ * Copyright (c) 2021-2026 Astoria Systems GmbH.
+ * Authors: CrunkFX, MGS, Line
+ * Licensed under the MIT License.
+ */
+
+/* Messages */
+
+.mc-band {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--mc-line);
+  border-radius: var(--mc-radius-control);
+  background: var(--mc-subtle);
+  color: var(--mc-text-2);
+}
+.mc-band .mc-icon {
+  margin-top: 0.05rem;
+}
+.mc-band--warn {
+  border-color: var(--mc-warn-line);
+  background: var(--mc-warn-soft);
+  color: var(--mc-text-1);
+}
+.mc-band--warn .mc-icon {
+  color: var(--mc-warn);
+}
+.mc-band--danger {
+  border-color: var(--mc-danger-line);
+  background: var(--mc-danger-soft);
+  color: var(--mc-text-1);
+}
+.mc-band--danger .mc-icon {
+  color: var(--mc-danger);
+}
+.mc-toasts {
+  position: absolute;
+  z-index: 40;
+  top: calc(var(--mc-size-header) + 0.75rem);
+  inset-inline-end: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(20rem, calc(100% - 1.5rem));
+}
+.mc-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--mc-radius-card);
+  background: var(--mc-raised);
+  box-shadow: var(--mc-ring), var(--mc-shadow);
+}
+.mc-toast__text {
+  flex: 1;
+  min-width: 0;
+}
+.mc-toast__title {
+  font-weight: 600;
+}
+.mc-toast--ok > .mc-icon {
+  color: var(--mc-ok);
+}
+.mc-toast--danger > .mc-icon {
+  color: var(--mc-danger);
+}
