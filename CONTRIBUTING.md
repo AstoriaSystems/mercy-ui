@@ -4,7 +4,7 @@ Bug reports and pull requests are welcome. Please open an issue before starting 
 
 ## Pull requests
 
-1. Edit the sources: `tokens.json`, `components.css`, `mercy.js` or `examples.mjs`.
+1. Edit the sources: `tokens.json`, `components.css`, `mercy.js`, `mercy-charts.js` or `examples.mjs`.
 2. Run `npm test` and commit the regenerated files.
 3. Check the change in all five themes and with the keyboard.
 4. Add an entry under "Unreleased" in `CHANGELOG.md`.

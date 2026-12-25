@@ -8,7 +8,7 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
 const text = [];
 for (const bg of ['canvas', 'surface', 'raised', 'subtle', 'hover']) for (const fg of ['text', 'text-2', 'muted', 'accent-text']) text.push([fg, bg]);
 text.push(['text', 'accent-soft'], ['accent-text', 'accent-soft'], ['on-primary', 'primary'], ['on-primary', 'primary-hover'], ['on-primary', 'danger-fill'], ['on-primary', 'danger-fill-hover'], ['warn', 'warn-soft'], ['danger', 'danger-soft'], ['danger', 'surface'], ['danger', 'raised'], ['text', 'warn-soft'], ['text', 'danger-soft']);
-const parts = [['control-line', 'surface'], ['accent', 'surface'], ['accent', 'canvas'], ['ok', 'surface'], ['info', 'surface']];
+const parts = [...Array.from({ length: 8 }, (_, i) => [`chart-${i + 1}`, 'surface']), ['control-line', 'surface'], ['accent', 'surface'], ['accent', 'canvas'], ['ok', 'surface'], ['info', 'surface']];
 for (const [name, th] of Object.entries(t.themes)) {
   test(`${name}: text reaches 4.5 : 1`, () => { for (const [f, g] of text) assert.ok(ratio(th[f], th[g]) >= 4.5, `${f} on ${g}: ${ratio(th[f], th[g]).toFixed(2)}`); });
   test(`${name}: controls and focus reach 3 : 1`, () => { for (const [f, g] of parts) assert.ok(ratio(th[f], th[g]) >= 3, `${f} on ${g}: ${ratio(th[f], th[g]).toFixed(2)}`); });
@@ -22,7 +22,7 @@ test('components use tokens only, every variable exists', () => {
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 test('examples and skill use existing classes only', () => {
-  for (const f of ['docs/components.md', 'examples/orders.html', 'skill/mercy-ui/SKILL.md', 'dist/examples.json'])
+  for (const f of ['docs/components.md', 'examples/orders.html', 'examples/dashboard.html', 'examples/planning.html', 'examples/login.html', 'skill/mercy-ui/SKILL.md', 'dist/examples.json'])
     for (const [, block] of read(f).matchAll(/class=\\?"([^"\\]+)/g))
       for (const c of block.split(/\s+/).filter((x) => x.startsWith('mc-'))) assert.ok(new RegExp(`\\.${c}(?![\\w-])`).test(css), `${f}: ${c}`);
 });
@@ -31,4 +31,14 @@ test('skill metadata and instructions stay within size limits', () => {
   assert.match(s, /^---\nname: mercy-ui\n/);
   assert.ok(s.match(/^description: (.+)$/m)[1].length <= 200);
   assert.ok(read('dist/instructions.md').length < 8000);
+});
+
+test('axis ticks are round and cover the data', async () => {
+  const { ticks } = await import('../mercy-charts.js');
+  assert.deepEqual(ticks(0, 141), [0, 50, 100, 150]);
+  assert.deepEqual(ticks(-3, 7), [-5, -2.5, 0, 2.5, 5, 7.5]);
+  for (const [a, b] of [[0, 1], [0.12, 0.19], [5, 5], [-40, -3], [0, 98765]]) {
+    const t2 = ticks(a, b);
+    assert.ok(t2[0] <= a && t2.at(-1) >= b && t2.length <= 7, `${a} to ${b}: ${t2}`);
+  }
 });

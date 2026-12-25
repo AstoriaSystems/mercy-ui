@@ -2,6 +2,30 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## 1.1.0 - 2026-12-25
+
+### Added
+
+- Charts: line, area, column, bar, share, heatmap, meter and sparkline
+- Kanban board, Gantt chart, calendar and date picker
+- Sheet, drawer, popover, hover card, command palette, context menu, menu bar, navigation with panel
+- Button group, toggles, number field, one-time code, choice cards
+- Item list, carousel, resizable areas, scroll area, aspect ratio, separator
+- Typography, code block, messages, steps of an automated task
+- Compact navigation and support for right-to-left layouts
+- Eight chart colours per theme
+- Forms: switch, radio, segmented control, date range, unit and copy field, file upload, slider
+- Tables: sorting, bulk actions, permission matrix, comparison
+- Navigation: menu, breadcrumbs, pagination, steps, tree
+- Planning: month calendar and team schedule
+- Content: avatar, tags, timeline, comments, accordion, settings list
+- Feedback: progress, spinner, skeleton, tooltip, announcement, empty and error pages
+- Example pages for dashboard, planning and sign in
+
+### Changed
+
+- Requires Chrome or Edge 117, Firefox 125 or Safari 17
+
 ## 1.0.0 - 2026-12-25
 
 Initial release.

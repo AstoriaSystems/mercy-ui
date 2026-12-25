@@ -8,14 +8,16 @@ CSS design system for data-heavy business applications: lists, records, forms, d
 [Demo](https://www.astoria.systems/en/mercy-ui) · [Components](docs/components.md) · [Changelog](CHANGELOG.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/orders-dark.png">
-  <img src="docs/images/orders-light.png" alt="Order list with a side panel, built with Mercy UI">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
+  <img src="docs/images/dashboard-light.png" alt="Dashboard with key figures and charts, built with Mercy UI">
 </picture>
 
 ## Features
 
-- Plain CSS with an optional ES module for behaviour, no dependencies
-- Five themes: `light`, `soft`, `warm`, `dim`, `dark`
+- Plain CSS with optional ES modules for behaviour and charts, no dependencies
+- More than 70 components: forms, tables, charts, calendar, Kanban, Gantt, navigation, dialogs and feedback
+- Line, area, column and bar charts with limits, tooltips, keyboard support and a data table
+- Five themes, including chart colours checked for colour vision deficiency: `light`, `soft`, `warm`, `dim`, `dark`
 - Two densities, larger targets on touch devices
 - Text contrast of at least 4.5:1 in all themes, checked in CI
 - Keyboard support, `prefers-reduced-motion`, `forced-colors` and print styles
@@ -47,7 +49,7 @@ Add the class `mc` to the root element of your application.
 </body>
 ```
 
-See [docs/components.md](docs/components.md) for the markup of each component and [examples/orders.html](examples/orders.html) for a complete page.
+See [docs/components.md](docs/components.md) for the markup of each component. Complete pages are in [`examples`](examples): [dashboard](examples/dashboard.html), [list and record](examples/orders.html), [planning](examples/planning.html) and [sign in](examples/login.html).
 
 ### Themes and density
 
@@ -79,7 +81,20 @@ Override the custom properties after loading `mercy.css`:
 | `setTheme(theme, root?)` | Sets the theme, `'system'` removes the attribute |
 | `selectableTable(table, onSelect?)` | Row selection with mouse and keyboard |
 | `combobox(element, onChange?)` | Searchable select |
+| `sortableTable(table, locale?)` | Sorting by column |
+| `selectRows(table, onChange?)` | Checkbox column with "select all" |
 | `groupTable(table)` | Collapsible groups in a table |
+| `menu(element)`, `menubar(element)`, `contextMenu(area, menu)` | Menus with keyboard support |
+| `tabs(list, onChange?)`, `toggles(element, onChange?, options?)` | Tabs and toggle buttons |
+| `popover(button, panel, options?)` | Popover, hover card with `hover: true` |
+| `command(dialog, onRun, options?)` | Command palette, opens with Ctrl K or Cmd K |
+| `calendar(element, options)` | Choose a day or a period |
+| `kanban(board, onMove?, labels?)` | Kanban board for mouse and keyboard |
+| `carousel(element, options?)`, `resizable(element, options?)` | Carousel and resizable areas |
+| `numberField(element)`, `codeInput(element, onComplete?)` | Number with buttons, one-time code |
+| `followEnd(element)` | Keeps the latest message in view |
+| `monthCalendar(table, options)` | Month view with events |
+| `fileDrop(element, onFiles)`, `copyField(element, labels?)` | File upload with drag and drop, copy button |
 | `toast(container, options)` | Status message. Success messages close after 6 seconds, errors stay |
 
 ```js
@@ -90,6 +105,45 @@ selectableTable(document.querySelector('.mc-table'), (row) => {
 });
 ```
 
+### Charts
+
+```html
+<figure id="orders"></figure>
+```
+
+```js
+import { barChart } from '@astoriasystems/mercy-ui/charts';
+
+const chart = barChart(document.querySelector('#orders'), {
+  title: 'Orders per month',
+  labels: ['Oct', 'Nov', 'Dec'],
+  series: [
+    { name: 'Online', values: [104, 126, 141] },
+    { name: 'Store', values: [69, 74, 98] },
+  ],
+  stacked: true,
+});
+
+chart.update({ stacked: false });
+```
+
+| Function | Description |
+|---|---|
+| `lineChart(element, options)` | Lines or areas (`area: true`), gaps for `null` |
+| `barChart(element, options)` | Columns, grouped or `stacked`, or `horizontal` bars |
+| `sparkline(element, values)` | Trend without axes |
+
+| Option | Description |
+|---|---|
+| `labels`, `series` | Categories and `{ name, values, color? }`, `color` from 1 to 8 |
+| `title`, `label` | Visible title and accessible name |
+| `unit`, `locale`, `format` | Number formatting |
+| `limits` | `{ name, value, zone?: 'above' \| 'below' }` |
+| `height`, `zero` | Height in pixels, include zero on the value axis |
+| `tableLabel`, `categoryLabel` | Texts of the data table |
+
+Share, heatmap and meter need CSS only, see [docs/components.md](docs/components.md#charts).
+
 ## Agent skill
 
 [`skill/mercy-ui`](skill/mercy-ui) contains the rules, component reference and stylesheet in the [Agent Skills](https://agentskills.io) format.
@@ -99,7 +153,7 @@ selectableTable(document.querySelector('.mc-table'), (row) => {
 
 ## Browser support
 
-Chrome and Edge 108, Firefox 110, Safari 16 and later.
+Chrome and Edge 117, Firefox 125, Safari 17 and later.
 
 ## Development
 
@@ -110,9 +164,15 @@ npm test          # build and run the tests
 npm run package   # create the release archives, requires zip
 ```
 
-`tokens.json`, `components.css`, `mercy.js` and `examples.mjs` are the sources. `docs/components.md` and the files in `skill/mercy-ui/assets` are generated by the build.
+`tokens.json`, `components.css`, `mercy.js`, `mercy-charts.js` and `examples.mjs` are the sources. `docs/components.md` and the files in `skill/mercy-ui/assets` are generated by the build.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose changes.
+
+## Team
+
+- CrunkFX, main developer
+- MGS, UX expert
+- Line, designer
 
 ## License
 
