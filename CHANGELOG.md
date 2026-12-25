@@ -11,10 +11,13 @@ This project follows [Semantic Versioning](https://semver.org).
 - `popover`: option `anchor` to align the panel with another element
 - Appearance: accents blue, violet and graphite, square or round corners, scale up to 130 percent, `setAppearance`
 - Theme picker with previews
+- TypeScript type definitions
 - Charts: option `time` for dates and times as labels, Page Up and Page Down for larger steps
 
 ### Changed
 
+- Source code rewritten in TypeScript, one module per component
+- Browser tests in Chromium and Firefox
 - Firefox 126 or later, required for scaling
 - Line charts draw thousands of values without losing peaks, narrow columns no longer overlap
 - Data tables with more than 100 rows are built when opened

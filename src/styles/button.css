@@ -1,0 +1,56 @@
+/*
+ * Copyright (c) Astoria Systems GmbH.
+ * Licensed under the MIT License.
+ */
+
+/* Button */
+
+.mc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: var(--mc-control);
+  padding: 0 0.75rem;
+  border: 1px solid var(--mc-line-strong);
+  border-radius: var(--mc-radius-control);
+  background: var(--mc-raised);
+  color: var(--mc-text-1);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.mc-button--primary {
+  border-color: transparent;
+  background: var(--mc-primary);
+  color: var(--mc-on-primary);
+}
+.mc-button--danger {
+  border-color: transparent;
+  background: var(--mc-danger-fill);
+  color: var(--mc-on-primary);
+}
+.mc-button--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--mc-accent-text);
+}
+.mc-button--quiet-danger {
+  border-color: transparent;
+  background: transparent;
+  color: var(--mc-danger);
+}
+.mc-button--icon {
+  width: var(--mc-control);
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--mc-muted);
+}
+.mc-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

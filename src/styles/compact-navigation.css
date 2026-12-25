@@ -1,0 +1,46 @@
+/*
+ * Copyright (c) Astoria Systems GmbH.
+ * Licensed under the MIT License.
+ */
+
+/* Compact navigation */
+
+.mc-shell--compact {
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+}
+.mc-shell--compact > .mc-nav :is(.mc-nav__title, .mc-nav__count) {
+  display: none;
+}
+.mc-shell--compact > .mc-nav .mc-nav__item {
+  justify-content: center;
+  gap: 0;
+  font-size: 0;
+}
+@media (hover: hover) {
+  .mc-choice:hover,
+  .mc-themes label:hover,
+  .mc-date__button:not(:disabled):hover,
+  .mc-calendar__day:not(:disabled, [aria-pressed="true"]):hover,
+  .mc-items > a:hover {
+    background: var(--mc-hover);
+  }
+  .mc-choice:has(:checked):hover {
+    background: var(--mc-accent-soft);
+  }
+}
+@media (forced-colors: active) {
+  .mc-themes__preview {
+    forced-color-adjust: none;
+  }
+  .mc-popover,
+  .mc-sheet,
+  .mc-command,
+  .mc-kanban__card,
+  .mc-items {
+    border: 1px solid;
+  }
+  .mc-gantt__bar,
+  .mc-calendar__day[aria-pressed="true"] {
+    forced-color-adjust: none;
+  }
+}

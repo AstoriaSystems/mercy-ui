@@ -1,0 +1,76 @@
+/*
+ * Copyright (c) Astoria Systems GmbH.
+ * Licensed under the MIT License.
+ */
+
+/* Form */
+
+.mc-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.mc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.mc-field--wide {
+  grid-column: 1 / -1;
+}
+.mc-field__label {
+  font-weight: 500;
+  color: var(--mc-text-2);
+}
+.mc-field__required {
+  color: var(--mc-danger);
+}
+.mc-field__hint {
+  color: var(--mc-muted);
+}
+.mc-field__error {
+  color: var(--mc-danger);
+}
+.mc-input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--mc-control);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--mc-control-line);
+  border-radius: var(--mc-radius-control);
+  background: var(--mc-surface);
+  color: var(--mc-text-1);
+  caret-color: var(--mc-accent);
+}
+textarea.mc-input {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+.mc-input::placeholder {
+  color: var(--mc-muted);
+  opacity: 1;
+}
+.mc-input:focus-visible {
+  outline-offset: -1px;
+  border-color: var(--mc-accent);
+}
+.mc-input[aria-invalid="true"] {
+  border-color: var(--mc-danger);
+}
+.mc-input:read-only:not(select) {
+  background: var(--mc-subtle);
+}
+.mc-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.5rem;
+  cursor: pointer;
+}
+.mc-check input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--mc-primary);
+}

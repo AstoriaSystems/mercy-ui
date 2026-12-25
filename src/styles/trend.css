@@ -1,0 +1,25 @@
+/*
+ * Copyright (c) Astoria Systems GmbH.
+ * Licensed under the MIT License.
+ */
+
+/* Trend */
+
+.mc-trend {
+  display: block;
+  width: 100%;
+  height: 5rem;
+  overflow: visible;
+}
+.mc-trend__line {
+  fill: none;
+  stroke: var(--mc-accent);
+  stroke-width: 1.75;
+  vector-effect: non-scaling-stroke;
+}
+.mc-trend__limit {
+  stroke: var(--mc-danger);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}

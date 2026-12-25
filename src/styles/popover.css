@@ -1,0 +1,58 @@
+/*
+ * Copyright (c) Astoria Systems GmbH.
+ * Licensed under the MIT License.
+ */
+
+/* Popover, hover card, context menu, menubar */
+
+.mc-popover,
+.mc-menu__list[popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  color: var(--mc-text-1);
+}
+.mc-popover {
+  width: max-content;
+  max-width: min(22rem, calc(calc(100vw / var(--mc-zoom, 1)) - 1rem));
+  padding: 0.75rem;
+  border-radius: var(--mc-radius-card);
+  background: var(--mc-raised);
+  box-shadow: var(--mc-ring), var(--mc-shadow);
+}
+.mc-popover--flush {
+  padding: 0.25rem;
+}
+.mc-popover__title {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+.mc-menubar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem;
+  padding: 0.125rem;
+  border: 1px solid var(--mc-line);
+  border-radius: var(--mc-radius-card);
+  background: var(--mc-surface);
+}
+.mc-menubar > .mc-menu > .mc-button,
+.mc-menubar > .mc-button {
+  border-color: transparent;
+  background: transparent;
+}
+.mc-menubar [aria-expanded="true"] {
+  background: var(--mc-accent-soft);
+  color: var(--mc-accent-text);
+}
+.mc-contextarea {
+  display: grid;
+  place-items: center;
+  min-height: 6rem;
+  padding: 1rem;
+  border: 1px dashed var(--mc-line-strong);
+  border-radius: var(--mc-radius-card);
+  color: var(--mc-muted);
+  text-align: center;
+}

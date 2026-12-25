@@ -1,0 +1,349 @@
+{
+  "groups": {
+    "forms": "Actions and forms",
+    "data": "Tables and data",
+    "charts": "Charts",
+    "content": "Content",
+    "navigation": "Navigation",
+    "planning": "Calendar and planning",
+    "feedback": "Feedback"
+  },
+  "examples": [
+    {
+      "id": "button",
+      "group": "forms",
+      "name": "Buttons",
+      "text": "One primary action per area. The label says what happens."
+    },
+    {
+      "id": "form",
+      "group": "forms",
+      "name": "Form",
+      "text": "Labels always sit above the field. Errors appear where they happen."
+    },
+    {
+      "id": "combobox",
+      "group": "forms",
+      "name": "Searchable select",
+      "text": "For ten entries or more. Typing filters, arrow keys move, Escape closes."
+    },
+    {
+      "id": "state",
+      "group": "data",
+      "name": "States",
+      "text": "A dot and a word. Only warnings and errors get a fill."
+    },
+    {
+      "id": "table",
+      "group": "data",
+      "name": "Table",
+      "text": "Numbers align right, the row is the control, arrow keys move the selection."
+    },
+    {
+      "id": "band",
+      "group": "feedback",
+      "name": "Notices",
+      "text": "First what happened, then what to do."
+    },
+    {
+      "id": "facts",
+      "group": "content",
+      "name": "Facts and tabs",
+      "text": "Reading is the default. A form only appears when someone edits."
+    },
+    {
+      "id": "dialog",
+      "group": "feedback",
+      "name": "Confirmation",
+      "text": "Only when something cannot be undone. And never with “OK”."
+    },
+    {
+      "id": "choice",
+      "group": "forms",
+      "name": "Switch, radio, checkbox",
+      "text": "A switch takes effect at once. Checkboxes and radio buttons are saved with the form."
+    },
+    {
+      "id": "segmented",
+      "group": "forms",
+      "name": "Segmented control",
+      "text": "For two to five views of the same data."
+    },
+    {
+      "id": "period",
+      "group": "forms",
+      "name": "Dates, units, copy field",
+      "text": "Date fields with calendar, a unit next to the value and a value to copy."
+    },
+    {
+      "id": "file",
+      "group": "forms",
+      "name": "File upload",
+      "text": "Click, keyboard or drag and drop."
+    },
+    {
+      "id": "range",
+      "group": "forms",
+      "name": "Slider",
+      "text": "For approximate values. Show the exact value next to it."
+    },
+    {
+      "id": "sortable",
+      "group": "data",
+      "name": "Sorting and bulk actions",
+      "text": "Sort by any column. Actions for several rows appear once something is selected."
+    },
+    {
+      "id": "matrix",
+      "group": "data",
+      "name": "Permission matrix",
+      "text": "Roles as columns, permissions as rows."
+    },
+    {
+      "id": "tiles",
+      "group": "data",
+      "name": "Key figures",
+      "text": "Value, change against a named period and trend."
+    },
+    {
+      "id": "compare",
+      "group": "data",
+      "name": "Comparison",
+      "text": "Old and new value side by side, for approvals and corrections."
+    },
+    {
+      "id": "line",
+      "group": "charts",
+      "name": "Line chart",
+      "text": "Several series, gaps for missing values, limits with a shaded zone. With <code>time</code> the axis shows full hours, days or months."
+    },
+    {
+      "id": "area",
+      "group": "charts",
+      "name": "Area chart",
+      "text": "One series over time, starting at zero. Peaks stay visible with thousands of values."
+    },
+    {
+      "id": "columns",
+      "group": "charts",
+      "name": "Column chart",
+      "text": "Grouped or stacked with the option <code>stacked</code>."
+    },
+    {
+      "id": "bars",
+      "group": "charts",
+      "name": "Bar chart",
+      "text": "For ranked categories and long names."
+    },
+    {
+      "id": "share",
+      "group": "charts",
+      "name": "Share",
+      "text": "Parts of a whole, for up to six parts."
+    },
+    {
+      "id": "heat",
+      "group": "charts",
+      "name": "Heatmap",
+      "text": "A table with values from 0 to 100 as <code>--value</code>."
+    },
+    {
+      "id": "meter",
+      "group": "charts",
+      "name": "Meter",
+      "text": "Level against a limit, coloured only when it needs attention."
+    },
+    {
+      "id": "people",
+      "group": "content",
+      "name": "People and tags",
+      "text": "Initials or a photo, tags with an optional remove button."
+    },
+    {
+      "id": "timeline",
+      "group": "content",
+      "name": "Timeline and comments",
+      "text": "History of a record, newest entry first."
+    },
+    {
+      "id": "accordion",
+      "group": "content",
+      "name": "Accordion and tree",
+      "text": "Built on the native details element."
+    },
+    {
+      "id": "settings",
+      "group": "content",
+      "name": "Settings list",
+      "text": "Name and explanation on the left, control on the right."
+    },
+    {
+      "id": "menu",
+      "group": "navigation",
+      "name": "Menu",
+      "text": "Opens with click or arrow key, closes with Escape."
+    },
+    {
+      "id": "paths",
+      "group": "navigation",
+      "name": "Breadcrumbs, pages, steps",
+      "text": "Where am I, how much is there, what comes next."
+    },
+    {
+      "id": "month",
+      "group": "planning",
+      "name": "Month calendar",
+      "text": "Weekday names and week start follow the locale you pass."
+    },
+    {
+      "id": "schedule",
+      "group": "planning",
+      "name": "Team schedule",
+      "text": "People as rows, days as columns. Every entry has a letter as well as a colour."
+    },
+    {
+      "id": "toast",
+      "group": "feedback",
+      "name": "Toast",
+      "text": "Success messages close after 6 seconds, errors stay."
+    },
+    {
+      "id": "progress",
+      "group": "feedback",
+      "name": "Progress and loading",
+      "text": "Progress if the duration is known, otherwise a spinner or placeholder."
+    },
+    {
+      "id": "tooltip",
+      "group": "feedback",
+      "name": "Tooltip and announcement",
+      "text": "Tooltips add detail, never anything essential."
+    },
+    {
+      "id": "pagestate",
+      "group": "feedback",
+      "name": "Empty and error pages",
+      "text": "Say why nothing is there and offer the next step."
+    },
+    {
+      "id": "group",
+      "group": "forms",
+      "name": "Button group and toggles",
+      "text": "Related actions in one group. Toggle buttons show their state with <code>aria-pressed</code>."
+    },
+    {
+      "id": "number",
+      "group": "forms",
+      "name": "Number and one-time code",
+      "text": "Small quantities with buttons. The code field accepts pasted codes and autofill."
+    },
+    {
+      "id": "choices",
+      "group": "forms",
+      "name": "Choice cards",
+      "text": "Radio buttons with an explanation, for surveys and setup steps."
+    },
+    {
+      "id": "datepicker",
+      "group": "forms",
+      "name": "Date picker",
+      "text": "Calendar in a popover, for a single day or a period with <code>range</code>."
+    },
+    {
+      "id": "appearance",
+      "group": "forms",
+      "name": "Theme picker",
+      "text": "Preview of each theme in its own colours. <code>setAppearance</code> also sets accent, corners, density and size."
+    },
+    {
+      "id": "items",
+      "group": "data",
+      "name": "Item list",
+      "text": "Icon or person, title, description and an action."
+    },
+    {
+      "id": "prose",
+      "group": "content",
+      "name": "Text",
+      "text": "Headings, lists, quotes and links in longer texts."
+    },
+    {
+      "id": "codeblock",
+      "group": "content",
+      "name": "Code block",
+      "text": "Preformatted text with a button to copy it."
+    },
+    {
+      "id": "carousel",
+      "group": "content",
+      "name": "Carousel",
+      "text": "Scrolls by touch, wheel and buttons. Set the slide width with <code>--mc-slide</code>."
+    },
+    {
+      "id": "layout",
+      "group": "content",
+      "name": "Resizable areas and scroll area",
+      "text": "The divider moves by dragging or with the arrow keys."
+    },
+    {
+      "id": "messages",
+      "group": "content",
+      "name": "Messages",
+      "text": "Conversation with date marker, attachment and input. <code>followEnd</code> keeps the latest message in view."
+    },
+    {
+      "id": "trace",
+      "group": "content",
+      "name": "Steps of an automated task",
+      "text": "What ran, with which result and how long it took. Details open on demand."
+    },
+    {
+      "id": "menubar",
+      "group": "navigation",
+      "name": "Menu bar",
+      "text": "For applications with many commands. Arrow keys move between menus."
+    },
+    {
+      "id": "navmenu",
+      "group": "navigation",
+      "name": "Navigation with panel",
+      "text": "Links with a short description, opened from the header."
+    },
+    {
+      "id": "contextmenu",
+      "group": "navigation",
+      "name": "Context menu",
+      "text": "Right click, long press or menu key. Offer the same actions in a visible place too."
+    },
+    {
+      "id": "command",
+      "group": "navigation",
+      "name": "Command palette",
+      "text": "Search for pages and actions. Opens with Ctrl K or Cmd K."
+    },
+    {
+      "id": "kanban",
+      "group": "planning",
+      "name": "Kanban board",
+      "text": "Move cards by dragging. With the keyboard: Space lifts, arrow keys move, Space drops, Escape cancels."
+    },
+    {
+      "id": "gantt",
+      "group": "planning",
+      "name": "Gantt chart",
+      "text": "Tasks over time. <code>--start</code> and <code>--span</code> set the position, <code>--value</code> the progress."
+    },
+    {
+      "id": "popover",
+      "group": "feedback",
+      "name": "Popover and hover card",
+      "text": "A popover opens on click. A hover card opens on hover and focus and only adds detail."
+    },
+    {
+      "id": "sheet",
+      "group": "feedback",
+      "name": "Sheet and drawer",
+      "text": "A dialog at the edge of the window. <code>mc-sheet--start</code> opens at the other side, <code>mc-sheet--bottom</code> from below."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-<!-- Generated from examples.mjs by build.mjs. Do not edit. -->
+<!-- Generated from src/examples by scripts/build.mjs. Do not edit. -->
 # Components
 
 ## Actions and forms
@@ -220,7 +220,9 @@ calendar(panel.querySelector('.mc-calendar'), {
   min: '2027-01-04',
   locale: 'en-GB',
   onChange(date) {
-    button.textContent = new Date(`${date}T00:00`).toLocaleDateString('en-GB', { dateStyle: 'medium' });
+    button.textContent = new Date(`${date}T00:00`).toLocaleDateString('en-GB', {
+      dateStyle: 'medium',
+    });
     hide();
     button.focus();
   },
@@ -359,7 +361,13 @@ Value, change against a named period and trend.
 
 ```js
 import { sparkline } from './mercy-charts.js';
-sparkline(document.querySelector('.mc-tile__trend'), [31, 33, 30, 34, 36, 32, 29, 33, 37, 35, 38, 34, 36, 40, 37, 33, 38, 41, 39, 42, 38, 40, 44, 41, 37, 42, 45, 43, 41, 46]);
+sparkline(
+  document.querySelector('.mc-tile__trend'),
+  [
+    31, 33, 30, 34, 36, 32, 29, 33, 37, 35, 38, 34, 36, 40, 37, 33, 38, 41, 39, 42, 38, 40, 44, 41,
+    37, 42, 45, 43, 41, 46,
+  ],
+);
 ```
 
 ### Comparison
@@ -401,8 +409,13 @@ Several series, gaps for missing values, limits with a shaded zone. With `time` 
 import { lineChart } from './mercy-charts.js';
 
 // Sample data: one value every 10 minutes
-const labels = Array.from({ length: 144 }, (_, i) => new Date(Date.UTC(2027, 0, 14, 0, i * 10)).toISOString().slice(0, 16));
-const curve = (base, swing) => labels.map((_, i) => base - swing * Math.cos((i - 18) / 23) + 0.3 * Math.sin(i * 1.9) * Math.sin(i * 0.7));
+const labels = Array.from({ length: 144 }, (_, i) =>
+  new Date(Date.UTC(2027, 0, 14, 0, i * 10)).toISOString().slice(0, 16),
+);
+const curve = (base, swing) =>
+  labels.map(
+    (_, i) => base - swing * Math.cos((i - 18) / 23) + 0.3 * Math.sin(i * 1.9) * Math.sin(i * 0.7),
+  );
 const office = curve(21.7, 2.4);
 const archive = curve(17.6, 0.5).map((v, i) => (i > 74 && i < 86 ? null : v));
 
@@ -431,8 +444,15 @@ One series over time, starting at zero. Peaks stay visible with thousands of val
 import { lineChart } from './mercy-charts.js';
 
 // Sample data: one value per day
-const labels = Array.from({ length: 365 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10));
-const values = labels.map((_, i) => Math.round((420 + i * 0.7 + 60 * Math.sin(i / 40) + 45 * Math.sin(i * 1.9) * Math.sin(i * 0.7)) * ((i + 3) % 7 > 4 ? 0.45 : 1)));
+const labels = Array.from({ length: 365 }, (_, i) =>
+  new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10),
+);
+const values = labels.map((_, i) =>
+  Math.round(
+    (420 + i * 0.7 + 60 * Math.sin(i / 40) + 45 * Math.sin(i * 1.9) * Math.sin(i * 0.7)) *
+      ((i + 3) % 7 > 4 ? 0.45 : 1),
+  ),
+);
 
 lineChart(document.querySelector('#visitors'), {
   title: 'Requests per day',
@@ -455,8 +475,13 @@ Grouped or stacked with the option `stacked`.
 import { barChart } from './mercy-charts.js';
 
 // Sample data: one value per day
-const labels = Array.from({ length: 61 }, (_, i) => new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10));
-const orders = (base) => labels.map((_, i) => Math.round((base + i * 0.3 + 5 * Math.sin(i * 1.9)) * (i % 7 && i % 7 < 6 ? 1 : 0.4)));
+const labels = Array.from({ length: 61 }, (_, i) =>
+  new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10),
+);
+const orders = (base) =>
+  labels.map((_, i) =>
+    Math.round((base + i * 0.3 + 5 * Math.sin(i * 1.9)) * (i % 7 && i % 7 < 6 ? 1 : 0.4)),
+  );
 
 barChart(document.querySelector('#revenue'), {
   title: 'Orders per day',
@@ -950,7 +975,9 @@ Move cards by dragging. With the keyboard: Space lifts, arrow keys move, Space d
 
 ```js
 import { kanban } from './mercy.js';
-kanban(document.querySelector('.mc-kanban'), ({ card, to, index }) => console.log(card.id, to.id, index));
+kanban(document.querySelector('.mc-kanban'), ({ card, to, index }) =>
+  console.log(card.id, to.id, index),
+);
 ```
 
 ### Gantt chart

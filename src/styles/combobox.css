@@ -1,0 +1,43 @@
+/*
+ * Copyright (c) Astoria Systems GmbH.
+ * Licensed under the MIT License.
+ */
+
+/* Combobox */
+
+.mc-combobox {
+  position: relative;
+}
+.mc-combobox__list {
+  position: absolute;
+  z-index: 30;
+  inset: calc(100% + 4px) 0 auto;
+  max-height: 13rem;
+  overflow: auto;
+  padding: 0.25rem;
+  border-radius: var(--mc-radius-card);
+  background: var(--mc-raised);
+  box-shadow: var(--mc-ring), var(--mc-shadow);
+}
+.mc-combobox__list[hidden] {
+  display: none;
+}
+.mc-combobox__option {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--mc-radius-control);
+  cursor: pointer;
+}
+.mc-combobox__option[hidden] {
+  display: none;
+}
+.mc-combobox__option[aria-selected="true"] {
+  background: var(--mc-accent-soft);
+  color: var(--mc-accent-text);
+}
+.mc-combobox__empty {
+  padding: 0.3rem 0.5rem;
+  color: var(--mc-muted);
+}
